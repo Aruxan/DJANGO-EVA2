@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if objeto %}Editar{% else %}Crear{% endif %} Producto</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f9f9f9; }
+        h1 { color: #333; }
+        form { background: #fff; padding: 20px; border: 1px solid #ddd; border-radius: 5px; width: 400px; }
+        input, select, textarea, button { padding: 8px; margin: 6px 0; width: 100%; border-radius: 4px; }
+        button { background-color: #007BFF; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+<h1>{% if objeto %}Editar{% else %}Crear{% endif %} Producto</h1>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{% if objeto %}Actualizar{% else %}Crear{% endif %}</button>
+</form>
+<br>
+<a href="{% url 'productos' %}">Volver a la lista de Productos</a>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bodegas</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f9f9f9; }
+        h1 { color: #333; }
+        table { width: 80%; border-collapse: collapse; background: #fff; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #007BFF; color: #fff; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        a.button { padding: 6px 12px; border-radius: 4px; text-decoration: none; color: #fff; }
+        a.button.create { background: #28a745; }
+        a.button.edit { background: #ffc107; color: #000; }
+        a.button.delete { background: #dc3545; }
+    </style>
+</head>
+<body>
+<h1>Bodegas</h1>
+<a class="button create" href="{% url 'bodega_crear' %}">Crear Nueva Bodega</a>
+<table>
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Ubicación</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for bodega in lista %}
+        <tr>
+            <td>{{ bodega.nombre }}</td>
+            <td>{{ bodega.ubicacion }}</td>
+            <td>
+                <a class="button edit" href="{% url 'bodega_editar' bodega.id %}">Editar</a>
+                <a class="button delete" href="{% url 'bodega_eliminar' bodega.id %}">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No hay registros</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>

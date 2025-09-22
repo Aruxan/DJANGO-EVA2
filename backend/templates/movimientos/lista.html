@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Movimientos</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f9f9f9; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; background: #fff; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #007BFF; color: #fff; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        a.button { padding: 6px 12px; border-radius: 4px; text-decoration: none; color: #fff; }
+        a.button.create { background: #28a745; }
+        a.button.edit { background: #ffc107; color: #000; }
+        a.button.delete { background: #dc3545; }
+    </style>
+</head>
+<body>
+<h1>Movimientos de Stock</h1>
+<a class="button create" href="{% url 'movimiento_crear' %}">Registrar Movimiento</a>
+<table>
+    <thead>
+        <tr>
+            <th>Tipo</th>
+            <th>Cantidad</th>
+            <th>Fecha</th>
+            <th>Observación</th>
+            <th>Producto</th>
+            <th>Bodega</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for movimiento in lista %}
+        <tr>
+            <td>{{ movimiento.tipo }}</td>
+            <td>{{ movimiento.cantidad }}</td>
+            <td>{{ movimiento.fecha|date:"d/m/Y H:i" }}</td>
+            <td>{{ movimiento.observacion }}</td>
+            <td>{{ movimiento.producto.nombre }}</td>
+            <td>{{ movimiento.bodega.nombre }}</td>
+            <td>
+                <a class="button edit" href="{% url 'movimiento_editar' movimiento.id %}">Editar</a>
+                <a class="button delete" href="{% url 'movimiento_eliminar' movimiento.id %}">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">No hay registros</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>

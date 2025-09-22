@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Administración Hecho por Alvaro Contreras</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f4f4;
+        }
+        header {
+            background: #007BFF;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 { margin: 0; }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 40px;
+        }
+        .card {
+            background: #fff;
+            margin: 20px;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            width: 200px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+        }
+        .card a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .card a:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Panel de Administración de Inventario Hecho por Alvaro Contreras</h1>
+</header>
+<div class="container">
+    <div class="card">
+        <h2>Productos</h2>
+        <a href="{% url 'productos' %}">Ir a Productos</a>
+    </div>
+    <div class="card">
+        <h2>Categorías</h2>
+        <a href="{% url 'categorias' %}">Ir a Categorías</a>
+    </div>
+    <div class="card">
+        <h2>Proveedores</h2>
+        <a href="{% url 'proveedores' %}">Ir a Proveedores</a>
+    </div>
+    <div class="card">
+        <h2>Bodegas</h2>
+        <a href="{% url 'bodegas' %}">Ir a Bodegas</a>
+    </div>
+    <div class="card">
+        <h2>Movimientos</h2>
+        <a href="{% url 'movimientos' %}">Ir a Movimientos</a>
+    </div>
+</div>
+</body>
+</html>

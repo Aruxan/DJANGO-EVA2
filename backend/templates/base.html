@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Gestión{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f4f4f4; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; background: #fff; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #007BFF; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        a.button { display: inline-block; padding: 6px 12px; margin: 2px; background: #28a745; color: white; text-decoration: none; border-radius: 4px; }
+        a.button.edit { background: #ffc107; color: black; }
+        a.button.delete { background: #dc3545; }
+        form { background: #fff; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        input, select, textarea, button { padding: 6px; margin: 4px 0; width: 100%; box-sizing: border-box; }
+        button { background-color: #007BFF; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+<h1>{% block header %}Gestión de {{ nombre_modelo }}{% endblock %}</h1>
+
+{% if lista %}
+<!-- Tabla de registros -->
+<table>
+    <thead>
+        <tr>
+            {% for campo in campos %}
+            <th>{{ campo }}</th>
+            {% endfor %}
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for obj in lista %}
+        <tr>
+            {% for attr in atributos %}
+            <td>{{ obj|getattr:attr }}</td>
+            {% endfor %}
+            <td>
+                <a class="button edit" href="{% url url_editar obj.id %}">Editar</a>
+                <a class="button delete" href="{% url url_eliminar obj.id %}">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="{{ campos|length|add:'1' }}">No hay registros</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a class="button" href="{% url url_crear %}">Crear Nuevo</a>
+{% endif %}
+
+{% if form %}
+<!-- Formulario crear/editar -->
+<h2>{% if objeto %}Editar{% else %}Crear{% endif %} {{ nombre_modelo }}</h2>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{% if objeto %}Actualizar{% else %}Crear{% endif %}</button>
+</form>
+{% endif %}
+
+</body>
+</html>

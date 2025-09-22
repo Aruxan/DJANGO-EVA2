@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Detalle Producto{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h3 class="card-title fw-bold">{{ producto.nombre }}</h3>
+        <p>SKU: <strong>{{ producto.sku }}</strong></p>
+        <p>Categoría: <span class="badge bg-info">{{ producto.categoria.nombre }}</span></p>
+        <p>Proveedor: <span class="badge bg-secondary">{{ producto.proveedor.razon_social }}</span></p>
+        <p>Precio: <strong>${{ producto.precio }}</strong></p>
+        <p>Stock actual: <strong>{{ producto.stock_actual }}</strong></p>
+    </div>
+</div>
+<a href="{% url 'lista_productos' %}" class="btn btn-outline-secondary">⬅ Volver</a>
+<a href="{% url 'editar_producto' producto.id %}" class="btn btn-outline-primary">✏️ Editar</a>
+<a href="{% url 'eliminar_producto' producto.id %}" class="btn btn-outline-danger">🗑️ Eliminar</a>
+{% endblock %}
